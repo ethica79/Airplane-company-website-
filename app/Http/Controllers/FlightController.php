@@ -14,7 +14,7 @@ class FlightController extends Controller
         $airports = Airport::all();
         
         // Filtrer par date, aéroport, etc.
-        $query = Flight::query();
+        $query = Flight::with(['departAirport', 'arrivalAirport']);
 
         if ($request->filled('departure_date')) {
             $query->whereDate('departure_time', $request->departure_date);

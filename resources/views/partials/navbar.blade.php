@@ -55,6 +55,10 @@
                                 <div class="dropdown-divider"></div>
                             @endif
 
+                            <a class="dropdown-item" href="{{ route('dashboard') }}">
+                                <i class="fas fa-tachometer-alt mr-2"></i> Tableau de bord
+                            </a>
+                            
                             <a class="dropdown-item" href="{{ route('profile.edit') }}">
                                 <i class="fas fa-user mr-2"></i> Mon profil
                             </a>

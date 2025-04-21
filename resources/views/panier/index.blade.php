@@ -33,21 +33,16 @@
                                 <td>{{ $flights[$id]->departure_time }}</td>
                                 <td>{{ $flights[$id]->departureAirport->name ?? 'N/A' }}</td>
                                 <td>{{ $flights[$id]->arrivalAirport->name ?? 'N/A' }}</td>
-                                <td>
-                                    <form action="{{ route('panier.update', $id) }}" method="POST">
-                                        @csrf
-                                        @method('PUT')
-                                        <input type="number" name="quantity" value="{{ $details['quantity'] }}" min="1" max="{{ $flights[$id]->available_seats }}" class="form-control quantity">
-                                        <button type="submit" class="btn btn-sm btn-info mt-2">Mettre à jour</button>
-                                    </form>
-                                </td>
+                                <td>{{ $details['quantity'] }}</td>
                                 <td>{{ number_format($flights[$id]->price, 2) }} €</td>
                                 <td>{{ number_format($flights[$id]->price * $details['quantity'], 2) }} €</td>
                                 <td>
-                                    <form action="{{ route('panier.remove', $id) }}" method="POST">
+                                    <form action="{{ route('panier.remove') }}" method="POST" class="d-inline">
                                         @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+                                        <input type="hidden" name="id" value="{{ $id }}">
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            <i class="fa fa-trash"></i> Supprimer
+                                        </button>
                                     </form>
                                 </td>
                             </tr>
@@ -56,21 +51,32 @@
                 </tbody>
                 <tfoot>
                     <tr>
-                        <td colspan="6" class="text-right"><strong>Total:</strong></td>
-                        <td><strong>{{ number_format($total, 2) }} €</strong></td>
+                        <td colspan="6" class="text-right"><strong>Total :</strong></td>
+                        <td><strong>{{ number_format($totalPrice, 2) }} €</strong></td>
                         <td></td>
                     </tr>
                 </tfoot>
             </table>
         </div>
-        
-        <div class="d-flex justify-content-between mt-4">
-            <a href="{{ route('flights.index') }}" class="btn btn-primary">Continuer mes achats</a>
-            <a href="{{ route('reservation.index') }}" class="btn btn-success">Procéder au paiement</a>
+
+        <div class="mt-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <a href="{{ route('flights.index') }}" class="btn btn-secondary">
+                        <i class="fa fa-arrow-left"></i> Continuer mes achats
+                    </a>
+                </div>
+                <div class="col-md-6 text-right">
+                    <a href="{{ route('reservation.create') }}" class="btn btn-primary">
+                        Passer à la réservation <i class="fa fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
         </div>
     @else
         <div class="alert alert-info">
-            Votre panier est vide. <a href="{{ route('flights.index') }}">Parcourir les vols disponibles</a>
+            <p>Votre panier est vide.</p>
+            <a href="{{ route('flights.index') }}" class="btn btn-primary mt-2">Découvrir nos vols</a>
         </div>
     @endif
 </div>

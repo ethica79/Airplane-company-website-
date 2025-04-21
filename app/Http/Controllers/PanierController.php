@@ -55,7 +55,7 @@ class PanierController extends Controller
         // Récupérer les détails complets des vols dans le panier
         $flights = [];
         foreach ($cart as $key => $item) {
-            $flight = Flight::with(['departureAirport', 'arrivalAirport'])->find($item['flight_id']);
+            $flight = Flight::with(['departAirport', 'arrivalAirport'])->find($item['flight_id']);
             if ($flight) {
                 $flights[$key] = $flight;
             }
