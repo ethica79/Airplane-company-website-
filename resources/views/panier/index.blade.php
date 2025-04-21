@@ -37,9 +37,9 @@
                                 <td>{{ number_format($flights[$id]->price, 2) }} €</td>
                                 <td>{{ number_format($flights[$id]->price * $details['quantity'], 2) }} €</td>
                                 <td>
-                                    <form action="{{ route('panier.remove') }}" method="POST" class="d-inline">
+                                    <form action="{{ route('panier.remove', ['flightId' => $id]) }}" method="POST" class="d-inline">
                                         @csrf
-                                        <input type="hidden" name="id" value="{{ $id }}">
+                                        @method('DELETE')
                                         <button type="submit" class="btn btn-danger btn-sm">
                                             <i class="fa fa-trash"></i> Supprimer
                                         </button>
@@ -52,7 +52,7 @@
                 <tfoot>
                     <tr>
                         <td colspan="6" class="text-right"><strong>Total :</strong></td>
-                        <td><strong>{{ number_format($totalPrice, 2) }} €</strong></td>
+                        <td><strong>{{ number_format($total, 2) }} €</strong></td>
                         <td></td>
                     </tr>
                 </tfoot>
@@ -67,7 +67,7 @@
                     </a>
                 </div>
                 <div class="col-md-6 text-right">
-                    <a href="{{ route('reservation.create') }}" class="btn btn-primary">
+                    <a href="{{ route('reservation.index') }}" class="btn btn-primary">
                         Passer à la réservation <i class="fa fa-arrow-right"></i>
                     </a>
                 </div>
