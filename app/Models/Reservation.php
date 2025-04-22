@@ -10,7 +10,8 @@ class Reservation extends Model
         'user_id', 
         'first_name', 
         'last_name', 
-        'email', 
+        'email',
+        'phone',
         'reserved_at'
     ];
 

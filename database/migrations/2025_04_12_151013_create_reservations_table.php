@@ -14,12 +14,12 @@ return new class extends Migration
         Schema::create('reservations', function (Blueprint $table) {
             $table->id();
             //ref a l'utilisateur qui fait la resa
-            $table->foreignId('user_id')->constained('users')->onDelete('cascade');
+            $table->foreignId('user_id')->nullable()->constained('users')->onDelete('set null');
             //info du client principal (pour les resa de grp)
             $table->string('first_name');
             $table->string('last_name');
-            $table->string('client_email');
-            $table->string('client_phone');
+            $table->string('email');
+            $table->string('phone')->nullable();
             //date resa
             $table->timestamp('reserved_at')->useCurrent();
 

@@ -26,6 +26,9 @@ Route::put('/panier/{flightId}', [PanierController::class, 'update'])->name('pan
 // Routes pour la réservation
 Route::get('/reservation', [ReservationController::class, 'index'])->name('reservation.index');
 Route::post('/reservation/confirm', [ReservationController::class, 'confirm'])->name('reservation.confirm');
+Route::get('/reservation/payment', [ReservationController::class, 'showPayment'])->name('reservation.payment');
+Route::post('/reservation/process-payment', [ReservationController::class, 'processPayment'])->name('reservation.process-payment');
+Route::get('/reservation/confirmation', [ReservationController::class, 'showConfirmation'])->name('reservation.confirmation');
 
 // Routes authentifiées
 Route::middleware('auth')->group(function () {

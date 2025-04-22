@@ -9,9 +9,10 @@ class Ticket extends Model
     protected $fillable = [
         'reservation_id', 
         'flight_id',
-        'passenger_first_name', 
-        'passenger_last_name', 
-        'email'
+        'return_flight_id',
+        'passager_first_name', 
+        'passager_last_name', 
+        'passager_email'
     ];
 
     // Un ticket appartient a une resa
