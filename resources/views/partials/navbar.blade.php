@@ -1,85 +1,212 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-    <div class="container">
-        <a class="navbar-brand" href="{{ route('home') }}">
-            <i class="fas fa-plane-departure mr-2"></i> Gentle Airlines
-        </a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMain" 
-                aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navbarMain">
-            <ul class="navbar-nav mr-auto">
-                <li class="nav-item {{ Request::routeIs('home') ? 'active' : '' }}">
-                    <a class="nav-link" href="{{ route('home') }}">Accueil</a>
-                </li>
-                <li class="nav-item {{ Request::routeIs('flights.index') ? 'active' : '' }}">
-                    <a class="nav-link" href="{{ route('flights.index') }}">Nos vols</a>
-                </li>
-            </ul>
-
-            <ul class="navbar-nav ml-auto">
-                <!-- Lien vers le panier -->
-                <li class="nav-item">
-                    <a class="nav-link position-relative" href="{{ route('panier.view') }}">
-                        <i class="fas fa-shopping-cart"></i> Panier
-                        @if(session()->has('cart') && count(session()->get('cart')) > 0)
-                            <span class="badge badge-pill badge-danger">{{ count(session()->get('cart')) }}</span>
-                        @endif
-                    </a>
-                </li>
-
-                <!-- Liens d'authentification -->
-                @guest
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('login') }}">Connexion</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('register') }}">Inscription</a>
-                    </li>
-                @else
-                    <li class="nav-item dropdown">
-                        <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" 
-                           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            {{ Auth::user()->name }} <span class="caret"></span>
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
-                            <!-- Lien pour le dashboard admin si l'utilisateur est un gestionnaire -->
-                            @if(Auth::user()->role === 'gestionnaire')
-                                <a class="dropdown-item" href="{{ route('gestion.flights.index') }}">
-                                    <i class="fas fa-cogs mr-2"></i> Gestion des vols
-                                </a>
-                                <a class="dropdown-item" href="{{ route('gestion.reservations.index') }}">
-                                    <i class="fas fa-clipboard-list mr-2"></i> Réservations
-                                </a>
-                                <div class="dropdown-divider"></div>
-                            @endif
-
-                            <a class="dropdown-item" href="{{ route('dashboard') }}">
-                                <i class="fas fa-tachometer-alt mr-2"></i> Tableau de bord
-                            </a>
-                            
-                            <a class="dropdown-item" href="{{ route('profile.edit') }}">
-                                <i class="fas fa-user mr-2"></i> Mon profil
-                            </a>
-                            
-                            <a class="dropdown-item" href="{{ route('logout') }}"
-                               onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                <i class="fas fa-sign-out-alt mr-2"></i> Déconnexion
-                            </a>
-                            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                                @csrf
-                            </form>
-                        </div>
-                    </li>
-                @endguest
-            </ul>
-        </div>
-    </div>
-</nav>
-
 <!-- Ajout des icônes FontAwesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<style>
+    /* Styles pour la navbar inspirée d'Air France */
+    .airline-navbar {
+        background-color: #0f172a; /* Même couleur que le footer */
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        padding: 10px 0;
+    }
+    
+    /* Logo et marque */
+    .navbar-brand {
+        font-weight: 700;
+        font-size: 1.4rem;
+        color: white !important;
+        display: flex;
+        align-items: center;
+    }
+    
+    .logo-icon {
+        color: #ffab2e;
+        margin-right: 8px;
+        font-size: 1.6rem;
+    }
+    
+    /* Liens de navigation */
+    .navbar-main .nav-link {
+        color: white !important;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-bottom: 3px solid transparent;
+        transition: all 0.3s;
+        margin: 0 5px;
+    }
+    
+    .navbar-main .nav-link:hover,
+    .navbar-main .nav-link.active {
+        color: white !important;
+        border-bottom-color: #ffab2e;
+    }
+    
+    /* Boutons d'action */
+    .btn-airline {
+        background-color: #ffab2e;
+        color: #0f172a !important;
+        font-weight: 600;
+        border: none;
+        border-radius: 4px;
+        padding: 0.5rem 1rem;
+        transition: all 0.3s;
+    }
+    
+    .btn-airline:hover {
+        background-color: #ffc05c;
+        transform: translateY(-2px);
+    }
+    
+    /* Panier */
+    .cart-link {
+        position: relative;
+    }
+    
+    .cart-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: #ff4757;
+        color: white;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        font-size: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Avatar utilisateur */
+    .user-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background-color: #ffab2e;
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        margin-right: 8px;
+    }
+    
+    /* Dropdown menu */
+    .navbar .dropdown-menu {
+        border: none;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        padding: 0.5rem;
+    }
+    
+    .navbar .dropdown-item {
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        transition: all 0.2s;
+    }
+    
+    .navbar .dropdown-item:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .navbar .dropdown-divider {
+        margin: 0.5rem 0;
+    }
+</style>
+
+<header>
+    <!-- Menu principal -->
+    <nav class="navbar navbar-expand-lg airline-navbar navbar-main">
+        <div class="container">
+            <a class="navbar-brand" href="{{ route('home') }}">
+                <i class="fas fa-plane-departure logo-icon"></i>
+                <span>Gentle Airlines</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMain" 
+                    aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars text-white"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ml-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link {{ Request::routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">
+                            Accueil
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ Request::routeIs('flights.index') ? 'active' : '' }}" href="{{ route('flights.index') }}">
+                            Nos vols
+                        </a>
+                    </li>
+                    
+                    <!-- Lien vers le panier -->
+                    <li class="nav-item ml-2">
+                        <a class="nav-link cart-link" href="{{ route('panier.view') }}">
+                            <i class="fas fa-shopping-cart"></i>
+                            @if(session()->has('cart') && count(session()->get('cart')) > 0)
+                                <span class="cart-badge">{{ count(session()->get('cart')) }}</span>
+                            @endif
+                        </a>
+                    </li>
+
+                    @guest
+                        <li class="nav-item ml-2">
+                            <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm">
+                                Connexion
+                            </a>
+                        </li>
+                        <li class="nav-item ml-2">
+                            <a href="{{ route('register') }}" class="btn btn-airline btn-sm">
+                                Inscription
+                            </a>
+                        </li>
+                    @else
+                        <li class="nav-item dropdown ml-2">
+                            <a id="navbarDropdown" class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" 
+                               data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                               <div class="user-avatar">
+                                   {{ substr(Auth::user()->name, 0, 1) }}
+                               </div>
+                               <span class="d-none d-lg-inline">{{ Auth::user()->name }}</span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
+                                <!-- Lien pour le dashboard admin si l'utilisateur est un gestionnaire -->
+                                @if(Auth::user()->role === 'gestionnaire')
+                                    <a class="dropdown-item" href="{{ route('gestion.flights.index') }}">
+                                        <i class="fas fa-cogs mr-2"></i> Gestion des vols
+                                    </a>
+                                    <a class="dropdown-item" href="{{ route('gestion.reservations.index') }}">
+                                        <i class="fas fa-clipboard-list mr-2"></i> Réservations
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                @endif
+
+                                <a class="dropdown-item" href="{{ route('dashboard') }}">
+                                    <i class="fas fa-tachometer-alt mr-2"></i> Tableau de bord
+                                </a>
+                                
+                                <a class="dropdown-item" href="{{ route('profile.edit') }}">
+                                    <i class="fas fa-user mr-2"></i> Mon profil
+                                </a>
+                                
+                                <div class="dropdown-divider"></div>
+                                
+                                <a class="dropdown-item" href="{{ route('logout') }}"
+                                   onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                    <i class="fas fa-sign-out-alt mr-2"></i> Déconnexion
+                                </a>
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                    @csrf
+                                </form>
+                            </div>
+                        </li>
+                    @endguest
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
 
 <!-- Affichage des messages flash/d'alerte -->
 <div class="container mt-3">
