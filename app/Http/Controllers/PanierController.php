@@ -21,11 +21,11 @@ class PanierController extends Controller
         // Récupérer le panier existant ou initialiser un nouveau
         $cart = session()->get('cart', []);
         
-        // Si le vol existe déjà dans le panier, incrémenter le nombre de passagers
+        // Si le vol existe déjà dans le panier alors on incrémente le nombre de passagers
         if (isset($cart[$flightId])) {
             $cart[$flightId]['quantity'] += $quantity;
         } else {
-            // Sinon, ajouter le vol avec les informations nécessaires
+            // Sinon ajouteer le vol avec les informations nécessaire
             $cart[$flightId] = [
                 'flight_id' => $flightId,
                 'departure' => $flight->departure_airport_id,
@@ -36,7 +36,7 @@ class PanierController extends Controller
             ];
         }
         
-        // Mettre à jour la session
+        // on update la ssesoin
         session()->put('cart', $cart);
         
         return redirect()->route('panier.view')->with('success', 'Vol ajouté au panier.');

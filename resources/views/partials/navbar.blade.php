@@ -1,15 +1,25 @@
-<!-- Ajout des icônes FontAwesome -->
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 
 <style>
-    /* Styles pour la navbar inspirée d'Air France */
+    
     .airline-navbar {
-        background-color: #0f172a; /* Même couleur que le footer */
+        background-color: #0f172a; 
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         padding: 10px 0;
+        position: sticky;
+        top: 0;
+        width: 100%;
+        z-index: 1000; 
+        transition: all 0.3s ease; 
     }
     
-    /* Logo et marque */
+    
+    .navbar-scrolled {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    
     .navbar-brand {
         font-weight: 700;
         font-size: 1.4rem;
@@ -24,7 +34,7 @@
         font-size: 1.6rem;
     }
     
-    /* Liens de navigation */
+    
     .navbar-main .nav-link {
         color: white !important;
         font-weight: 500;
@@ -40,7 +50,7 @@
         border-bottom-color: #ffab2e;
     }
     
-    /* Boutons d'action */
+    
     .btn-airline {
         background-color: #ffab2e;
         color: #0f172a !important;
@@ -56,7 +66,7 @@
         transform: translateY(-2px);
     }
     
-    /* Panier */
+    
     .cart-link {
         position: relative;
     }
@@ -76,7 +86,7 @@
         justify-content: center;
     }
     
-    /* Avatar utilisateur */
+    
     .user-avatar {
         width: 32px;
         height: 32px;
@@ -90,7 +100,7 @@
         margin-right: 8px;
     }
     
-    /* Dropdown menu */
+    
     .navbar .dropdown-menu {
         border: none;
         border-radius: 8px;
@@ -113,9 +123,9 @@
     }
 </style>
 
-<header>
-    <!-- Menu principal -->
-    <nav class="navbar navbar-expand-lg airline-navbar navbar-main">
+<header class="sticky-top">
+    
+    <nav class="navbar navbar-expand-lg airline-navbar navbar-main" id="mainNavbar">
         <div class="container">
             <a class="navbar-brand" href="{{ route('home') }}">
                 <i class="fas fa-plane-departure logo-icon"></i>
@@ -140,7 +150,7 @@
                         </a>
                     </li>
                     
-                    <!-- Lien vers le panier -->
+                    
                     <li class="nav-item ml-2">
                         <a class="nav-link cart-link" href="{{ route('panier.view') }}">
                             <i class="fas fa-shopping-cart"></i>
@@ -208,7 +218,7 @@
     </nav>
 </header>
 
-<!-- Affichage des messages flash/d'alerte -->
+
 <div class="container mt-3">
     @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -228,3 +238,17 @@
         </div>
     @endif
 </div>
+
+<script>
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('mainNavbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+    });
+</script>

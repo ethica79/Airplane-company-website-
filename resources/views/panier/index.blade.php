@@ -4,12 +4,6 @@
 <div class="container mt-4">
     <h1>Votre Panier</h1>
     
-    @if(session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
-    @endif
-    
     @if(count($cart) > 0)
         <div class="table-responsive">
             <table class="table table-striped">

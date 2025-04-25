@@ -22,7 +22,7 @@ class DashboardController extends Controller
             ->orderBy('created_at', 'desc')
             ->get();
 
-        // Récupérer des statistiques pour le tableau de bord
+        // Récuperatiioon des statistiques pour le tableau de bord
         $totalReservations = $reservations->count();
         $upcomingFlights = Ticket::whereHas('reservation', function($query) use ($user) {
             $query->where('user_id', $user->id);
@@ -44,7 +44,7 @@ class DashboardController extends Controller
     }
 
     /**
-     * Afficher la liste des réservations du client
+     * Afficheer la liste des réservations du client
      */
     public function reservations()
     {

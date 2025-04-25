@@ -10,7 +10,7 @@ class FlightController extends Controller
 {
     public function index(Request $request)
     {
-        // Récupérer tous les aéroports pour les filtres
+        // Récupéreer tous les aéroports pour les filtres
         $airports = Airport::all();
         
         // Filtrer par date, aéroport, etc.
