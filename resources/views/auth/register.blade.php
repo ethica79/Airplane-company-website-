@@ -5,7 +5,7 @@
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card shadow">
-                <div class="card-header bg-primary text-white">
+                <div class="card-header text-white" style="background-color: #0f172a;">
                     <h3 class="mb-0">{{ __('Inscription') }}</h3>
                 </div>
                 <div class="card-body">
@@ -69,21 +69,21 @@
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" name="terms" id="terms" required>
                                     <label class="form-check-label" for="terms">
-                                        J'accepte les <a href="#" class="text-primary">conditions d'utilisation</a> et la <a href="#" class="text-primary">politique de confidentialité</a>
+                                        J'accepte les <a href="#" style="color: #ffab2e;">conditions d'utilisation</a> et la <a href="#" style="color: #ffab2e;">politique de confidentialité</a>
                                     </label>
                                 </div>
                             </div>
                             <div class="col-md-4 text-end">
-                                <button type="submit" class="btn btn-primary">
+                                <button type="submit" class="btn text-dark" style="background-color: #ffab2e;">
                                     <i class="fas fa-user-plus me-2"></i>{{ __('S\'inscrire') }}
                                 </button>
                             </div>
                         </div>
                     </form>
                 </div>
-                <div class="card-footer bg-light">
+                <div class="card-footer" style="background-color: #f8f9fa;">
                     <div class="text-center">
-                        {{ __('Déjà inscrit?') }} <a href="{{ route('login') }}" class="text-primary">{{ __('Connectez-vous') }}</a>
+                        {{ __('Déjà inscrit?') }} <a href="{{ route('login') }}" style="color: #ffab2e;">{{ __('Connectez-vous') }}</a>
                     </div>
                 </div>
             </div>

@@ -4,7 +4,7 @@
 
 @section('styles')
 <style>
-    /* Variables de couleurs */
+    
     :root {
         --primary: #4f46e5;
         --primary-hover: #4338ca;
@@ -16,7 +16,7 @@
         --text-muted: #6b7280;
     }
     
-    /* Animations */
+    
     @keyframes fadeInUp {
         from {
             opacity: 0;
@@ -36,7 +36,7 @@
     .delay-2 { animation-delay: 0.2s; }
     .delay-3 { animation-delay: 0.3s; }
     
-    /* Styles personnalisés */
+    
     .confirmation-container {
         max-width: 1000px;
         margin: 0 auto 3rem;

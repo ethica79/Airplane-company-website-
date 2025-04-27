@@ -4,7 +4,7 @@
 
 @section('styles')
 <style>
-    /* Variables de couleurs */
+    
     :root {
         --primary: #4f46e5;
         --primary-hover: #4338ca;
@@ -16,7 +16,7 @@
         --text-muted: #6b7280;
     }
     
-    /* Conteneur principal et animations */
+    
     .reservation-form-container {
         max-width: 1000px;
         margin: 0 auto 4rem;
@@ -33,7 +33,6 @@
         to { opacity: 1; transform: translateX(0); }
     }
     
-    /* Indicateur d'étapes */
     .step-indicator {
         display: flex;
         justify-content: space-between;
@@ -104,7 +103,7 @@
         color: var(--success);
     }
     
-    /* Sections du formulaire */
+    
     .form-section {
         background-color: white;
         border-radius: 12px;
@@ -130,13 +129,13 @@
         padding: 1.5rem;
     }
     
-    /* Animation de délai pour les sections */
+    
     .form-section:nth-child(1) { animation-delay: 0.1s; }
     .form-section:nth-child(2) { animation-delay: 0.2s; }
     .form-section:nth-child(3) { animation-delay: 0.3s; }
     .form-section:nth-child(4) { animation-delay: 0.4s; }
     
-    /* En-tête de section */
+    
     .section-title {
         display: flex;
         align-items: center;
@@ -151,7 +150,7 @@
         font-size: 1.2rem;
     }
     
-    /* Cartes de vol */
+    
     .flight-card {
         border: none;
         border-left: 3px solid var(--primary);
@@ -203,7 +202,7 @@
         padding: 3px;
     }
     
-    /* Méthodes de paiement */
+    
     .payment-options {
         display: flex;
         flex-wrap: wrap;
@@ -247,7 +246,7 @@
         margin-bottom: 0.25rem;
     }
     
-    /* Formulaire de carte de crédit */
+    
     .credit-card-form {
         background: white;
         border-radius: 10px;
@@ -257,7 +256,7 @@
         transition: all 0.3s ease;
     }
     
-    /* Récapitulatif et total */
+    
     .total-section {
         background-color: var(--light-gray);
         border-radius: 10px;
@@ -285,7 +284,7 @@
         margin-top: 0.5rem;
     }
     
-    /* Boutons d'action */
+    
     .btn-actions {
         display: flex;
         justify-content: space-between;
@@ -319,7 +318,7 @@
         transform: translateY(-1px);
     }
     
-    /* Adaptations pour mobile */
+    
     @media (max-width: 768px) {
         .step-indicator {
             margin-bottom: 2rem;
@@ -342,7 +341,7 @@
 
 @section('content')
     <div class="container reservation-form-container">
-        <!-- Indicateur d'étape -->
+        
         <div class="step-indicator">
             <div class="step completed">
                 <div class="step-number">
@@ -371,7 +370,7 @@
         <form action="{{ route('reservation.confirm') }}" method="POST">
             @csrf
             
-            <!-- Informations personnelles -->
+            
             <div class="form-section">
                 <div class="form-section-header">
                     <h4 class="section-title"><i class="fas fa-user-circle"></i> Informations personnelles</h4>
@@ -413,7 +412,7 @@
                 </div>
             </div>
             
-            <!-- Récapitulatif du panier -->
+            
             <div class="form-section">
                 <div class="form-section-header">
                     <h4 class="section-title"><i class="fas fa-plane"></i> Détails des vols</h4>
@@ -462,7 +461,6 @@
                 </div>
             </div>
             
-            <!-- Méthode de paiement -->
             <div class="form-section">
                 <div class="form-section-header">
                     <h4 class="section-title"><i class="fas fa-credit-card"></i> Méthode de paiement</h4>
@@ -497,11 +495,13 @@
                     <div id="card-details" class="credit-card-form">
                         <div class="row g-3">
                             <div class="col-md-6">
+
                                 <label for="card_number" class="form-label">Numéro de carte</label>
                                 <div class="input-group">
                                     <input type="text" class="form-control" id="card_number" placeholder="1234 5678 9012 3456">
                                     <span class="input-group-text text-muted"><i class="fas fa-lock"></i></span>
                                 </div>
+
                             </div>
                             <div class="col-md-6">
                                 <label for="card_name" class="form-label">Nom sur la carte</label>
@@ -517,6 +517,7 @@
                                     <input type="text" class="form-control" id="card_cvv" placeholder="123">
                                     <span class="input-group-text" data-bs-toggle="tooltip" data-bs-placement="top" title="Les 3 chiffres au dos de votre carte">
                                         <i class="fas fa-question-circle"></i>
+
                                     </span>
                                 </div>
                             </div>
@@ -531,6 +532,7 @@
                     <h4 class="section-title"><i class="fas fa-receipt"></i> Récapitulatif</h4>
                 </div>
                 <div class="form-section-body">
+
                     <div class="total-section">
                         <div class="price-row">
                             <span>Sous-total</span>
@@ -547,6 +549,7 @@
                         </div>
                         
                         <div class="form-check mt-4">
+
                             <input class="form-check-input" type="checkbox" id="terms" name="terms" required>
                             <label class="form-check-label" for="terms">
                                 J'accepte les <a href="#" target="_blank">conditions générales</a> et la <a href="#" target="_blank">politique de confidentialité</a>
@@ -571,12 +574,12 @@
 @section('scripts')
 <script>
     $(document).ready(function() {
-        // Animation des sections au chargement
+        
         $('.form-section').each(function(index) {
             $(this).css('animation-delay', (index * 0.1) + 's');
         });
         
-        // Gestion des méthodes de paiement
+        
         $('.payment-card').on('click', function() {
             $('.payment-card').removeClass('selected');
             $(this).addClass('selected');
@@ -589,7 +592,7 @@
             }
         });
         
-        // Formatage du numéro de carte
+        
         $('#card_number').on('input', function() {
             let value = $(this).val().replace(/\D/g, '');
             let formatted = '';
@@ -604,7 +607,7 @@
             $(this).val(formatted);
         });
         
-        // Formatage de la date d'expiration
+        
         $('#card_expiry').on('input', function() {
             let value = $(this).val().replace(/\D/g, '');
             
@@ -613,14 +616,15 @@
             }
         });
         
-        // Limiter les caractères du CVV
+        
         $('#card_cvv').on('input', function() {
             let value = $(this).val().replace(/\D/g, '');
             $(this).val(value.substring(0, 3));
         });
         
-        // Initialisation des tooltips
+        
         var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        
         var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
             return new bootstrap.Tooltip(tooltipTriggerEl)
         });

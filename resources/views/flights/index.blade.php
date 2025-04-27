@@ -6,7 +6,7 @@
     <div class="container py-4">
         <h1 class="h3 mb-4">Vols disponibles</h1>
         <form method="GET" action="{{ route('flights.index') }}" class="mb-4">
-            <!-- Champs de filtre -->
+            
             <div class="form-row">
                 <div class="form-group col-md-3">
                     <label for="departure_date">Date de départ</label>
@@ -35,7 +35,7 @@
                     </select>
                 </div>
                 <div class="form-group col-md-3 align-self-end">
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn " style="background-color: #0f172a; color:white">
                         <i class="fas fa-search mr-1"></i> Filtrer
                     </button>
                 </div>

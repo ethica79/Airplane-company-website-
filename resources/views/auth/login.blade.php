@@ -5,7 +5,7 @@
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card shadow">
-                <div class="card-header bg-primary text-white">
+                <div class="card-header text-white" style="background-color: #0f172a;">
                     <h3 class="mb-0">{{ __('Connection') }}</h3>
                 </div>
                 <div class="card-body">
@@ -44,16 +44,16 @@
                         <div class="row mb-0">
                             
                             <div class="col-md-4 text-end">
-                                <button type="submit" class="btn btn-primary">
+                                <button type="submit" class="btn text-dark" style="background-color: #ffab2e;">
                                     <i class="fas fa-user me-2"> </i>{{ __(' Se connecter') }}
                                 </button>
                             </div>
                         </div>
                     </form>
                 </div>
-                <div class="card-footer bg-light">
+                <div class="card-footer" style="background-color: #f8f9fa;">
                     <div class="text-center">
-                        {{ __('Pas encore inscrit ?') }} <a href="{{ route('register') }}" class="text-primary">{{ __('inscrivez-vous') }}</a>
+                        {{ __('Pas encore inscrit ?') }} <a href="{{ route('register') }}" style="color: #ffab2e;">{{ __('inscrivez-vous') }}</a>
                     </div>
                 </div>
             </div>

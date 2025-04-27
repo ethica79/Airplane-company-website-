@@ -4,7 +4,7 @@
 
 @section('styles')
 <style>
-    /* Variables de couleurs */
+    
     :root {
         --primary: #4f46e5;
         --primary-hover: #4338ca;
@@ -16,7 +16,7 @@
         --text-muted: #6b7280;
     }
 
-    /* Animations et effets */
+    
     @keyframes slideInUp {
         from {
             opacity: 0;
@@ -47,7 +47,7 @@
     .payment-card:nth-child(2) { animation-delay: 0.2s; }
     .payment-card:nth-child(3) { animation-delay: 0.3s; }
     
-    /* Styles des composants */
+    
     .payment-container {
         max-width: 1000px;
         margin: 0 auto 3rem;
@@ -199,7 +199,7 @@
 @section('content')
 <div class="container py-4">
     <div class="payment-container">
-        <!-- En-tête et étapes du processus -->
+        
         <h1 class="mb-4 text-2xl font-semibold">Finalisation de votre réservation</h1>
         
         <div class="step-indicator mb-5">
@@ -221,10 +221,10 @@
             </div>
         </div>
         
-        <!-- Résumé de la réservation -->
+        
         <div class="row mb-4">
             <div class="col-md-8">
-                <!-- Récapitulatif des vols -->
+                
                 <div class="card shadow-sm mb-4 animate-slide-in payment-card">
                     <div class="card-header bg-white py-3">
                         <h5 class="mb-0 font-weight-bold">Récapitulatif de votre réservation</h5>
@@ -279,7 +279,7 @@
                     </div>
                 </div>
                 
-                <!-- Informations de paiement -->
+                
                 <div class="card shadow-sm animate-slide-in payment-card">
                     <div class="card-header bg-white py-3">
                         <h5 class="mb-0 font-weight-bold">Méthode de paiement</h5>
@@ -288,7 +288,7 @@
                         <form id="payment-form" method="POST" action="{{ route('reservation.process-payment') }}">
                             @csrf
                             
-                            <!-- Méthodes de paiement -->
+                            
                             <div class="mb-4">
                                 <div class="payment-method-card selected mb-2">
                                     <div class="form-check">
@@ -315,7 +315,7 @@
                                 </div>
                             </div>
                             
-                            <!-- Formulaire carte de crédit -->
+                            
                             <div id="credit-card-form">
                                 <div class="row">
                                     <div class="col-md-12 mb-3">
@@ -349,7 +349,7 @@
             </div>
             
             <div class="col-md-4">
-                <!-- Résumé du prix -->
+                
                 <div class="card shadow-sm animate-slide-in payment-card">
                     <div class="card-header bg-white py-3">
                         <h5 class="mb-0 font-weight-bold">Résumé du prix</h5>
@@ -392,7 +392,7 @@
                     </div>
                 </div>
                 
-                <!-- Conditions et aide -->
+                
                 <div class="card mt-3 animate-slide-in">
                     <div class="card-body">
                         <h6 class="mb-2"><i class="fas fa-info-circle mr-1"></i> Informations</h6>
@@ -418,7 +418,7 @@
             $(this).addClass('selected');
             $(this).find('input[type="radio"]').prop('checked', true);
             
-            // Affiche/masque le formulaire de carte de crédit selon la méthode
+            
             if ($(this).find('input[type="radio"]').val() === 'card') {
                 $('#credit-card-form').show();
             } else {
@@ -426,7 +426,7 @@
             }
         });
         
-        // Formatage du numéro de carte
+        
         $('#card_number').on('input', function() {
             var value = $(this).val().replace(/\D/g, '');
             var formattedValue = '';
@@ -441,7 +441,7 @@
             $(this).val(formattedValue);
         });
         
-        // Formatage de la date d'expiration
+        //date d'expiration (ps : on peut mettre des trucs deja expiré)
         $('#expiry_date').on('input', function() {
             var value = $(this).val().replace(/\D/g, '');
             
@@ -452,7 +452,7 @@
             $(this).val(value);
         });
         
-        // Limite du CVV à 3 ou 4 chiffres
+        //cvv
         $('#cvv').on('input', function() {
             var value = $(this).val().replace(/\D/g, '');
             $(this).val(value.substring(0, 4));

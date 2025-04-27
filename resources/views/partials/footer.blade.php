@@ -1,12 +1,12 @@
 <footer class="bg-airline-dark-900 text-white mt-5 pt-5">
     <div class="container">
         <div class="row">
-            <!-- Logo et slogan -->
+            
             <div class="col-lg-4 mb-4">
-                <a href="{{ route('home') }}" class="d-inline-block mb-3">
-                    <i class="fas fa-plane-departure fa-2x text-airline-accent-500"></i>
-                    <span class="h3 ml-2 font-weight-bold">Gentle Airlines</span>
-                </a>
+            <a class="navbar-brand" href="{{ route('home') }}">
+                <i class="fas fa-plane-departure logo-icon"></i>
+                <span> Gentle Airlines</span>
+            </a>
                 <p class="text-airline-light-100">Votre voyage commence avec nous. Découvrez le monde avec confort et sécurité.</p>
                 <div class="mt-3">
                     <a href="#" class="text-white mr-3"><i class="fab fa-facebook-f"></i></a>
@@ -16,7 +16,7 @@
                 </div>
             </div>
 
-            <!-- Liens destinations populaires -->
+            
             <div class="col-lg-2 col-md-4 mb-4">
                 <h5 class="text-airline-accent-400 mb-3">Destinations</h5>
                 <ul class="list-unstyled">
@@ -28,7 +28,7 @@
                 </ul>
             </div>
 
-            <!-- Liens services -->
+            
             <div class="col-lg-2 col-md-4 mb-4">
                 <h5 class="text-airline-accent-400 mb-3">Services</h5>
                 <ul class="list-unstyled">
@@ -40,7 +40,7 @@
                 </ul>
             </div>
 
-            <!-- Liens entreprise -->
+            
             <div class="col-lg-2 col-md-4 mb-4">
                 <h5 class="text-airline-accent-400 mb-3">À propos</h5>
                 <ul class="list-unstyled">
@@ -52,7 +52,7 @@
                 </ul>
             </div>
 
-            <!-- Contact -->
+            
             <div class="col-lg-2 col-md-4 mb-4">
                 <h5 class="text-airline-accent-400 mb-3">Contact</h5>
                 <ul class="list-unstyled">
@@ -65,7 +65,7 @@
 
         
 
-        <!-- Copyright + Liens légaux -->
+        
         <div class="row border-top border-secondary py-4 mt-2">
             <div class="col-md-6 mb-3 mb-md-0">
                 <p class="mb-0 text-airline-light-100">&copy; {{ date('Y') }} Gentle Airlines. Tous droits réservés.</p>
@@ -83,7 +83,7 @@
     </div>
 </footer>
 
-<!-- Ajout de quelques styles pour les couleurs d'airlines définies dans tailwind.config.js -->
+
 <style>
     .bg-airline-dark-900 {
         background-color: #0f172a;

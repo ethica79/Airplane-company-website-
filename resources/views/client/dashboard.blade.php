@@ -63,7 +63,7 @@
             </div>
         </div>
 
-        <!-- Card Réservations -->
+
         <div class="col-md-4 mb-4">
             <div class="card shadow-sm dashboard-card h-100">
                 <div class="card-body d-flex align-items-center card-compact">
@@ -79,7 +79,7 @@
             </div>
         </div>
 
-        <!-- Card Vols à venir -->
+        
         <div class="col-md-4 mb-4">
             <div class="card shadow-sm dashboard-card h-100">
                 <div class="card-body d-flex align-items-center card-compact">
@@ -97,7 +97,7 @@
     </div>
 
     <div class="row mt-2">
-        <!-- Réservations récentes -->
+        
         <div class="col-md-6 mb-4">
             <div class="card shadow-sm h-100">
                 <div class="card-header bg-white d-flex justify-content-between align-items-center">
@@ -124,7 +124,7 @@
             </div>
         </div>
 
-        <!-- Vols prochains -->
+        
         <div class="col-md-6 mb-4">
             <div class="card shadow-sm h-100">
                 <div class="card-header bg-white">

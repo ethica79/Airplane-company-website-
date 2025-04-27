@@ -4,7 +4,7 @@
 
 @section('styles')
 <style>
-    /* Animations et transitions */
+    
     @keyframes fadeIn {
         from { opacity: 0; }
         to { opacity: 1; }
@@ -36,7 +36,7 @@
     .ticket-card:nth-child(2) { animation-delay: 0.2s; }
     .ticket-card:nth-child(3) { animation-delay: 0.3s; }
     
-    /* Badges et étiquettes */
+    
     .badge-custom {
         display: inline-block;
         padding: 0.25em 0.6em;
@@ -64,7 +64,7 @@
         background-color: #10b981;
     }
     
-    /* Layout des informations */
+    
     .section-title {
         font-size: 1.25rem;
         font-weight: 600;
@@ -106,7 +106,7 @@
         color: #111827;
     }
     
-    /* Carte de vol */
+    
     .flight-header {
         display: flex;
         align-items: center;
@@ -282,7 +282,7 @@
     </div>
 
     <div class="row">
-        <!-- Informations sur la réservation -->
+        
         <div class="col-lg-4 mb-4">
             <div class="card shadow-sm reservation-card">
                 <div class="card-body">
@@ -330,7 +330,7 @@
             </div>
         </div>
 
-        <!-- Liste des billets -->
+        
         <div class="col-lg-8">
             <h2 class="section-title">
                 <i class="fas fa-ticket-alt"></i> Billets 
@@ -402,7 +402,7 @@
                             <div class="text-muted small">{{ $ticket->passager_email }}</div>
                         </div>
                         
-                        <!-- Bouton pour télécharger le billet -->
+                        
                         <div class="mt-4 text-right">
                             <a href="#" class="btn-download">
                                 <i class="fas fa-download"></i> 

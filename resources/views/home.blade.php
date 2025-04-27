@@ -4,7 +4,7 @@
 
 @section('styles')
     <style>
-        /* Styles pour le header avec image de fond */
+        
         .hero-section {
             background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1950&q=80');
             background-size: cover;
@@ -74,7 +74,7 @@
             color: #0f172a;
         }
         
-        /* Animation pour le titre */
+        
         .animated-title {
             animation: fadeInUp 1s;
         }
@@ -100,7 +100,7 @@
             }
         }
         
-        /* Section hero pleine largeur */
+        
         .full-width-section {
             width: 100vw;
             position: relative;
@@ -110,7 +110,7 @@
             margin-right: -50vw;
         }
         
-        /* Styles pour les cartes des services */
+        
         .service-card {
             transition: transform 0.3s, box-shadow 0.3s;
             margin-bottom: 20px;
@@ -128,17 +128,10 @@
             color: #007bff;
         }
         
-        /* Style pour le conteneur Three.js */
-        #threeContainer {
-            width: 100%;
-            height: 300px;
-            background: #000;
-            border-radius: 8px;
-            overflow: hidden;
-            margin: 30px 0;
-        }
         
-        /* Styles pour la section de recherche de vols */
+        
+        
+        
         .search-flights {
             background-color: #f8f9fa;
             padding: 30px;
@@ -146,7 +139,7 @@
             margin: 30px 0;
         }
         
-        /* Style pour la section des destinations populaires */
+        
         .destination-card {
             position: relative;
             overflow: hidden;
@@ -176,7 +169,7 @@
             color: white;
         }
         
-        /* Style du formulaire de recherche quick */
+        
         .search-quick {
             background-color: white;
             border-radius: 12px;
@@ -209,7 +202,7 @@
 @endsection
 
 @section('content')
-    <!-- Hero Section avec slogan - version pleine largeur -->
+    
     <div class="hero-section full-width-section">
         <div class="container">
             <div class="row hero-content">
@@ -224,7 +217,7 @@
         </div>
     </div>
 
-    <!-- Formulaire de recherche rapide superposé -->
+    
     <div class="container">
         <div class="search-quick">
             <h2 class="h4 mb-4 text-center">Trouvez votre vol idéal</h2>
@@ -274,7 +267,7 @@
 
     <div class="container mt-5">
 
-        <!-- Nos services -->
+        
         <section class="mt-5">
             <h2 class="text-center mb-4">Pourquoi choisir Gentle Airlines ?</h2>
             <div class="row">
@@ -314,7 +307,7 @@
             </div>
         </section>
 
-        <!-- Destinations populaires -->
+        
         <section class="mt-5">
             <h2 class="text-center mb-4">Destinations populaires</h2>
             <div class="row">
@@ -348,7 +341,7 @@
             </div>
         </section>
 
-        <!-- Témoignages -->
+        
         <section class="mt-5 mb-5">
             <h2 class="text-center mb-4">Ce que disent nos voyageurs</h2>
             <div class="row">

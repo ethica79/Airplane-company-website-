@@ -45,7 +45,6 @@
     @endif
 
     <div class="row">
-        <!-- Informations personnelles -->
         <div class="col-lg-6 mb-4">
             <div class="card shadow-sm profile-section">
                 <div class="card-header bg-white">
@@ -109,7 +108,7 @@
             </div>
         </div>
         
-        <!-- Modification du mot de passe -->
+        
         <div class="col-lg-6 mb-4">
             <div class="card shadow-sm profile-section">
                 <div class="card-header bg-white">
@@ -156,7 +155,7 @@
             </div>
         </div>
         
-        <!-- Suppression du compte -->
+        
         <div class="col-12">
             <div class="card shadow-sm profile-section border-danger">
                 <div class="card-header bg-white text-danger">
@@ -175,7 +174,7 @@
                         <i class="fas fa-trash-alt mr-1"></i> Supprimer le compte
                     </button>
                     
-                    <!-- Modal de confirmation -->
+                    
                     <div class="modal fade" id="deleteAccountModal" tabindex="-1" aria-labelledby="deleteAccountModalLabel" aria-hidden="true">
                         <div class="modal-dialog">
                             <div class="modal-content">

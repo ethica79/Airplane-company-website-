@@ -4,7 +4,7 @@
 
 @section('styles')
 <style>
-    /* Variables de couleurs */
+    
     :root {
         --primary: #4f46e5;
         --primary-hover: #4338ca;
@@ -16,7 +16,7 @@
         --text-muted: #6b7280;
     }
 
-    /* Animations et transitions */
+    
     @keyframes fadeInUp {
         from {
             opacity: 0;
@@ -36,13 +36,13 @@
     .animate-delay-2 { animation-delay: 0.2s; }
     .animate-delay-3 { animation-delay: 0.3s; }
 
-    /* Styles généraux */
+    
     .reservation-container {
         max-width: 1000px;
         margin: 0 auto 4rem;
     }
     
-    /* Indicateur d'étapes */
+    
     .step-indicator {
         display: flex;
         justify-content: space-between;
@@ -141,7 +141,7 @@
         padding: 1.5rem;
     }
     
-    /* Style des vols */
+    
     .flight-item {
         display: flex;
         border-radius: 0.5rem;
@@ -223,7 +223,7 @@
         color: var(--text-muted);
     }
     
-    /* Formulaire de passager */
+    
     .passenger-form {
         background-color: white;
         border-radius: 0.5rem;
@@ -241,7 +241,6 @@
         border-bottom: 1px solid var(--border-color);
     }
     
-    /* Résumé du prix */
     .price-summary {
         background-color: var(--light-gray);
         border-radius: 0.5rem;
@@ -268,6 +267,14 @@
         font-size: 1.2rem;
     }
     
+
+
+
+
+
+
+
+
     .btn-actions {
         display: flex;
         justify-content: space-between;
@@ -292,8 +299,7 @@
         gap: 0.5rem;
         transition: all 0.2s ease;
     }
-    
-    .btn-continue:hover {
+.btn-continue:hover {
         background-color: var(--primary-hover);
         transform: translateY(-1px);
     }
@@ -302,7 +308,7 @@
 
 @section('content')
 <div class="container py-4 reservation-container">
-    <!-- Indicateur d'étapes -->
+    
     <div class="step-indicator mb-4">
         <div class="step completed">
             <div class="step-number">
@@ -335,7 +341,7 @@
     <form action="{{ route('reservation.confirm') }}" method="POST">
         @csrf
         
-        <!-- Récapitulatif du panier -->
+        
         <div class="reservation-card animate-fade-in animate-delay-1">
             <div class="card-header">
                 <h2 class="text-lg font-semibold">Récapitulatif de votre réservation</h2>
@@ -386,7 +392,7 @@
             </div>
         </div>
 
-        <!-- Informations du contact principal -->
+        
         <div class="reservation-card animate-fade-in animate-delay-2">
             <div class="card-header">
                 <h2 class="text-lg font-semibold">Informations de contact</h2>
@@ -427,7 +433,7 @@
             </div>
         </div>
 
-        <!-- Détails des passagers -->
+        
         <div class="reservation-card animate-fade-in animate-delay-3">
             <div class="card-header">
                 <h2 class="text-lg font-semibold">Détails des passagers</h2>
@@ -470,7 +476,7 @@
             </div>
         </div>
 
-        <!-- Récapitulatif du prix -->
+        
         <div class="row">
             <div class="col-md-7">
                 <div class="form-check mb-3">

@@ -30,7 +30,7 @@ Route::get('/reservation/payment', [ReservationController::class, 'showPayment']
 Route::post('/reservation/process-payment', [ReservationController::class, 'processPayment'])->name('reservation.process-payment');
 Route::get('/reservation/confirmation', [ReservationController::class, 'showConfirmation'])->name('reservation.confirmation');
 
-// Routes authentifiées
+// Routes authentifié
 Route::middleware('auth')->group(function () {
     // Dashboard client
     Route::get('/dashboard', [ClientDashboardController::class, 'index'])->middleware('verified')->name('dashboard');
@@ -50,10 +50,10 @@ Route::middleware('auth')->group(function () {
         // Gestion des vols
         Route::resource('flights', GestionFlightController::class);
         
-        // Gestion des réservations
+        // Gestion des réservation
         Route::resource('reservations', GestionReservationController::class);
         
-        // Gestion des utilisateurs
+        // Gestion des utilisateur
         Route::resource('users', UserController::class);
     });
 });

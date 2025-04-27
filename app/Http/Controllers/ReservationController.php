@@ -49,7 +49,7 @@ class ReservationController extends Controller
             return redirect()->route('flights.index')->with('error', 'Votre panier est vide.');
         }
 
-        // Stocker les informations du passager dans la session pour le paiement
+        
         session()->put('passenger_info', [
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
@@ -60,7 +60,7 @@ class ReservationController extends Controller
             'terms_accepted' => true
         ]);
 
-        // Rediriger vers la page de paiement
+        
         return redirect()->route('reservation.payment');
     }
 
@@ -87,7 +87,7 @@ class ReservationController extends Controller
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        // Récupérer les informations
+        
         $cart = session()->get('cart', []);
         $passengerInfo = session()->get('passenger_info', []);
         
@@ -95,7 +95,7 @@ class ReservationController extends Controller
             return redirect()->route('flights.index')->with('error', 'Informations incomplètes pour la réservation.');
         }
 
-        // Commencer une transaction
+        
         DB::beginTransaction();
 
         try {
@@ -121,7 +121,7 @@ class ReservationController extends Controller
                     return redirect()->back()->with('error', 'Un vol sélectionné n\'est plus disponible.');
                 }
 
-                // Vérifier s'il y a suffisamment de places disponibles
+                //est ce qu'il y a assez de place
                 if ($flight->available_seats < $item['quantity']) {
                     DB::rollBack();
                     return redirect()->back()->with('error', 'Il n\'y a pas assez de places disponibles pour le vol ' . $flight->flight_number);
@@ -129,11 +129,11 @@ class ReservationController extends Controller
 
                 // Pour chaque passager
                 for ($i = 0; $i < $item['quantity']; $i++) {
-                    // Si des noms de passagers spécifiques ont été fournis, utilisez-les
+                    
                     $passengerFirstName = $passengerInfo['passengers'][$flightId][$i] ?? $passengerInfo['first_name'];
                     $passengerLastName = $passengerInfo['passengers_last_name'][$flightId][$i] ?? $passengerInfo['last_name'];
 
-                    // Créer un ticket pour ce passager
+                    
                     $ticket = Ticket::create([
                         'reservation_id' => $reservation->id,
                         'flight_id' => $flightId,
@@ -146,29 +146,28 @@ class ReservationController extends Controller
                     $totalAmount += $flight->price;
                 }
 
-                // Mettre à jour le nombre de places disponibles
+                
                 $flight->available_seats -= $item['quantity'];
                 $flight->save();
             }
 
-            // Simuler le traitement du paiement
-            // Ici vous pourriez intégrer une passerelle de paiement réelle comme Stripe, PayPal, etc.
             
-            // Si tout s'est bien passé, valider la transaction
+            
+            
             DB::commit();
             
-            // Stocker les informations pour la page de confirmation
+            
             session()->put('reservation', $reservation);
             session()->put('tickets', $tickets);
             session()->put('total', $totalAmount);
             
-            // Vider le panier et les infos passagers
+            
             session()->forget(['cart', 'passenger_info']);
 
-            // Rediriger vers la page de confirmation
+            
             return redirect()->route('reservation.confirmation');
         } catch (\Exception $e) {
-            // En cas d'erreur, annuler la transaction
+            
             DB::rollBack();
             return redirect()->back()->with('error', 'Une erreur s\'est produite lors du paiement: ' . $e->getMessage());
         }

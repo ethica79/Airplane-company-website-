@@ -4,7 +4,7 @@
 
 @section('styles')
 <style>
-    /* Animation d'entrée pour les cartes */
+    
     @keyframes fadeInUp {
         from {
             opacity: 0;
@@ -34,7 +34,7 @@
     .reservation-card:nth-child(4) { animation-delay: 0.4s; }
     .reservation-card:nth-child(5) { animation-delay: 0.5s; }
     
-    /* Style pour les badges */
+    
     .badge-custom {
         display: inline-block;
         padding: 0.25em 0.6em;
