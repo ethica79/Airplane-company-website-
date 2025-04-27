@@ -42,7 +42,10 @@
                     <div class="hidden sm:flex sm:items-center sm:ml-6">
                         <div class="ml-3 relative">
                             <div class="flex items-center">
-                                <span class="text-gray-800 mr-4">{{ Auth::user()->name }}</span>
+                                
+                                <a href="{{ route('home') }}" class="text-sm text-gray-600 hover:text-gray-900">
+                                    Retour au site
+                                </a>
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
                                     <button type="submit" class="text-sm text-gray-600 hover:text-gray-900">
@@ -51,6 +54,53 @@
                                 </form>
                             </div>
                         </div>
+                    </div>
+
+                    <!-- Bouton menu burger pour mobile -->
+                    <div class="flex items-center sm:hidden">
+                        <button type="button" id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">
+                            <span class="sr-only">Ouvrir le menu</span>
+                            <!-- Icône burger (3 barres) -->
+                            <svg id="burger-icon" class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                            <!-- Icône X pour fermer -->
+                            <svg id="close-icon" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu mobile (caché par défaut) -->
+            <div id="mobile-menu" class="hidden sm:hidden">
+                <div class="pt-2 pb-3 space-y-1">
+                    <a href="{{ route('gestion.dashboard') }}" class="block pl-3 pr-4 py-2 border-l-4 {{ request()->routeIs('gestion.dashboard') ? 'border-indigo-400 text-indigo-700 bg-indigo-50' : 'border-transparent text-gray-600 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-800' }} text-base font-medium">
+                        Tableau de bord
+                    </a>
+                    <a href="{{ route('gestion.flights.index') }}" class="block pl-3 pr-4 py-2 border-l-4 {{ request()->routeIs('gestion.flights.*') ? 'border-indigo-400 text-indigo-700 bg-indigo-50' : 'border-transparent text-gray-600 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-800' }} text-base font-medium">
+                        Vols
+                    </a>
+                    <a href="{{ route('gestion.reservations.index') }}" class="block pl-3 pr-4 py-2 border-l-4 {{ request()->routeIs('gestion.reservations.*') ? 'border-indigo-400 text-indigo-700 bg-indigo-50' : 'border-transparent text-gray-600 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-800' }} text-base font-medium">
+                        Réservations
+                    </a>
+                    <a href="{{ route('gestion.users.index') }}" class="block pl-3 pr-4 py-2 border-l-4 {{ request()->routeIs('gestion.users.*') ? 'border-indigo-400 text-indigo-700 bg-indigo-50' : 'border-transparent text-gray-600 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-800' }} text-base font-medium">
+                        Utilisateurs
+                    </a>
+                </div>
+                <div class="pt-4 pb-3 border-t border-gray-200">
+                    
+                    <div class="mt-3 space-y-1">
+                        <a href="{{ route('home') }}" class="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium  hover:bg-gray-50 hover:border-gray-300">
+                            Retour au site
+                        </a>
+                        <form method="POST" action="{{ route('logout') }}" class="block">
+                            @csrf
+                            <button type="submit" class="w-full text-left pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-800">
+                                Déconnexion
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -77,5 +127,23 @@
             </div>
         </main>
     </div>
+
+    <script>
+        // Script pour le menu mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const burgerIcon = document.getElementById('burger-icon');
+            const closeIcon = document.getElementById('close-icon');
+            
+            if (mobileMenuButton) {
+                mobileMenuButton.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                    burgerIcon.classList.toggle('hidden');
+                    closeIcon.classList.toggle('hidden');
+                });
+            }
+        });
+    </script>
 </body>
 </html>

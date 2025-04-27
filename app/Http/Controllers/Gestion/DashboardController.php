@@ -15,11 +15,17 @@ class DashboardController extends Controller
      */
     public function index()
     {
-        // Récupérer des statistiques pour le tableau de bord
+        
         $totalVols = Flight::count();
         $totalReservations = Reservation::count();
         $totalUtilisateurs = User::count();
-        $volsRecents = Flight::orderBy('created_at', 'desc')->take(5)->get();
+        
+        
+        $volsRecents = Flight::with(['departAirport', 'arrivalAirport', 'tickets'])
+                            ->orderBy('created_at', 'desc')
+                            ->take(5)
+                            ->get();
+                            
         $reservationsRecentes = Reservation::with('user')->orderBy('created_at', 'desc')->take(5)->get();
         
         return view('gestion.dashboard', compact(

@@ -40,5 +40,9 @@ class Flight extends Model
             ->whereDate('departure_time', $returnDate);
     }
     
-    
+    //places disponible + places réservé
+    public function getTotalSeatsAttribute()
+    {
+        return $this->available_seats + $this->tickets()->count();
+    }
 }

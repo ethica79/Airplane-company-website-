@@ -134,7 +134,7 @@
                                                 {{ \Carbon\Carbon::parse($vol->departure_time)->format('d/m/Y H:i') }}
                                             </p>
                                             <p class="mt-2 text-sm text-gray-500">
-                                                {{ $vol->available_seats }} places disponibles
+                                                {{ $vol->available_seats }} places disponibles / {{ $vol->total_seats }} places totales
                                             </p>
                                         </div>
                                     </div>
